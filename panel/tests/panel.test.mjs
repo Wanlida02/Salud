@@ -15,7 +15,7 @@ function backend() {
     getParent: () => ({ getUrl: () => 'x' }),
     getRange: (f, c, n, m) => (typeof f === 'string' ? { setNumberFormat() {} } : {
       getDisplayValues: () => filas.slice(f - 1, f - 1 + n).map((r) => Array.from({ length: m }, (_, i) => String(r[c - 1 + i] ?? ''))),
-      setValues: (v) => v.forEach((r, i) => { filas[f - 1 + i] = r.map(String); }),
+      setValues: (v) => v.forEach((r, i) => r.forEach((x, j) => { filas[f - 1 + i][c - 1 + j] = String(x); })),
     }),
   });
   const hoy = diaMadrid(HOY);
@@ -70,6 +70,13 @@ test('beber no duplica al reintentar', () => {
   b.post(x);
   assert.equal(JSON.parse(b.post(x)).agua[b.hoy], 750);
   assert.equal(b.agua.filas.at(-1).length, 5);
+});
+
+test('deshacer resta lo apuntado desde el panel y nada más', () => {
+  const b = backend();
+  b.post({ action: 'beber', id: 'pabc1234', ts: HOY.toISOString(), ml: 125 });
+  assert.equal(JSON.parse(b.post({ action: 'borrar', id: 'pabc1234' })).agua[b.hoy], 625);
+  assert.throws(() => b.post({ action: 'borrar', id: 'a' }));
 });
 
 test('sueño: une fuentes solapadas, ignora cama y despierto, y cuenta al despertar', () => {

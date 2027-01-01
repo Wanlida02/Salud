@@ -2,7 +2,7 @@
 
 Una pantalla para el iPhone con agua, pasos, sueño, entrenos de la semana, resumen semanal y accesos a tus aplicaciones.
 
-- **Agua**: lee la hoja «Hidratación» y puede apuntar 125 ml.
+- **Agua**: lee la hoja «Hidratación» y puede apuntar 125 ml (con el botón o tocando el vaso) y deshacerlo.
 - **Entrenos**: lee la hoja «Seguimiento entrenamiento». Cuenta los días con alguna sesión completada.
 - **Pasos y sueño**: los manda la app Atajos del iPhone a una hoja nueva, «Panel».
 - **Planificador, Entreno e historial de agua**: enlaces.
@@ -55,6 +55,10 @@ Ejecútalo una vez y permite el acceso a Salud. Debe salir algo como «Panel al 
 **Atajos → Automatización → + → App**. Elige una app que abras varias veces al día, marca **Se abre** y **Ejecutar inmediatamente**, y selecciona **Enviar salud**.
 
 No uses una hora fija: con el iPhone bloqueado, iOS no deja leer Salud. El panel muestra siempre a qué hora fue la última lectura.
+
+## Aspecto
+
+El cielo cambia con la hora: noche, amanecer, día y atardecer. La transparencia de las tarjetas y el relieve se ajustan en **Ajustes**.
 
 ## Cómo calcula
 

@@ -40,6 +40,7 @@ function doPost(e) {
   if (!tokenOk_(body.token || p.token)) return json_({ ok: false, error: 'Clave incorrecta' });
   const action = body.action || p.action;
   if (action === 'beber') { beber_(body); return json_(resumen_()); }
+  if (action === 'borrar') { borrar_(body); return json_(resumen_()); }
   if (action === 'salud') return texto_(guardarSalud_(String(body.datos || '')));
   return json_({ ok: false, error: 'Acción desconocida' });
 }
@@ -78,6 +79,19 @@ function beber_(b) {
     const sh = SpreadsheetApp.openById(ID_AGUA).getSheetByName('Registro');
     if (filas_(sh, 1).some((r) => r[0] === id)) return;
     sh.appendRow([id, ts.toISOString(), dia_(ts), ml, '']);
+  } finally { lock.releaseLock(); }
+}
+
+/** Deshace un registro hecho desde el panel: lo marca como borrado, igual que la app de Hidratación. */
+function borrar_(b) {
+  const id = String(b.id || '');
+  if (!/^p[\w-]{5,40}$/.test(id)) throw new Error('Solo se pueden deshacer registros del panel');
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    const sh = SpreadsheetApp.openById(ID_AGUA).getSheetByName('Registro');
+    const i = filas_(sh, 1).findIndex((r) => r[0] === id);
+    if (i >= 0) sh.getRange(i + 2, 5, 1, 1).setValues([['sí']]);
   } finally { lock.releaseLock(); }
 }
 
