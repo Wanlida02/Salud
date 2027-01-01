@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
-import { semana, mediaSueno, lunes } from '../calc.js';
+import { semana, mediaSueno, leerEnlace, leerInstalacion, lunes } from '../calc.js';
 
 const HOY = new Date();
 const diaMadrid = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(d);
@@ -115,4 +115,15 @@ test('media de sueño: últimas 14 noches y al menos 3', () => {
   assert.equal(mediaSueno(s, '2026-12-31'), null);
   s['2026-12-29'] = { sueno: 440 };
   assert.equal(mediaSueno(s, '2026-12-31'), 420);
+});
+
+test('enlaces de conexión: solo Apps Script y con clave', () => {
+  const url = 'https://script.google.com/macros/s/AB_c-1/exec';
+  assert.deepEqual(leerEnlace(`${url}?action=salud&token=k1`), { url, token: 'k1' });
+  assert.equal(leerEnlace('https://malo.example/macros/s/AB/exec?token=k1'), null);
+  const c = (d) => '#c=' + Buffer.from(JSON.stringify(d)).toString('base64url');
+  assert.deepEqual(leerInstalacion(c({ url, token: 'k1', entrenoUrl: url })), { url, token: 'k1', entrenoUrl: url });
+  assert.equal(leerInstalacion(c({ url, token: 'k1', entrenoUrl: 'javascript:1' })).entrenoUrl, '');
+  assert.equal(leerInstalacion(c({ url: 'https://malo.example', token: 'k1' })), null);
+  assert.equal(leerInstalacion('#otra'), null);
 });

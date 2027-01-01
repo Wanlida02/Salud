@@ -1,4 +1,4 @@
-import { clave, sumar, lunes, indiceSemana, mediaSueno, semana } from './calc.js';
+import { clave, sumar, lunes, indiceSemana, mediaSueno, semana, leerEnlace, leerInstalacion } from './calc.js';
 import { cielo, vaso } from './dibujo.js';
 
 const $ = (id) => document.getElementById(id);
@@ -7,6 +7,9 @@ const leer = (k, d) => { try { return JSON.parse(localStorage.getItem('panel.' +
 
 const VASO = 125;
 let cfg = { url: '', token: '', entrenoUrl: '', agua: 2000, pasos: 7000, entrenos: 3, transparencia: 60, relieve: 40, ...leer('cfg', {}) };
+// Un enlace de instalación nunca pisa una conexión que ya existe.
+const instalar = leerInstalacion(location.hash);
+if (instalar && !cfg.url) { cfg = { ...cfg, ...instalar }; guardar('cfg', cfg); }
 let datos = leer('datos', null);      // última respuesta, para verla sin conexión
 let cola = leer('cola', []);          // cambios de agua que aún no han llegado a la hoja
 let apuntados = leer('apuntados', []); // lo añadido hoy desde aquí, para poder deshacerlo
@@ -202,7 +205,8 @@ $('ajustes').onclose = () => aspecto(); // al cancelar, vuelve lo guardado
 form.elements.transparencia.oninput = form.elements.relieve.oninput = () => aspecto(+form.elements.transparencia.value, +form.elements.relieve.value);
 form.onsubmit = () => {
   const v = Object.fromEntries(new FormData(form));
-  cfg = { url: v.url.trim(), token: v.token.trim(), entrenoUrl: v.entrenoUrl.trim(), agua: +v.agua, pasos: +v.pasos, entrenos: +v.entrenos,
+  const enlace = leerEnlace(v.url); // también vale pegar el enlace completo
+  cfg = { url: enlace?.url ?? v.url.trim(), token: enlace?.token ?? v.token.trim(), entrenoUrl: v.entrenoUrl.trim(), agua: +v.agua, pasos: +v.pasos, entrenos: +v.entrenos,
     transparencia: +v.transparencia, relieve: +v.relieve };
   guardar('cfg', cfg); error = ''; pintar(); sincronizar();
 };

@@ -28,6 +28,8 @@ Con «Cualquier usuario», quien tenga la dirección **y** la clave podría leer
 2. Ábrelo desde el icono, entra en **Ajustes** (arriba a la derecha) y pega la dirección y la clave.
 3. Si quieres el botón de Entreno, pega también la dirección `/exec` de esa aplicación.
 
+**Con enlace de instalación.** Si abres `…/panel/#c=…` y añades esa página a la pantalla de inicio, el icono ya nace conectado. Lo que va detrás de `#c=` es `{"url","token","entrenoUrl"}` en base64url, así que contiene la clave: no lo compartas ni lo subas al repositorio. Nunca sustituye una conexión ya guardada. En **Dirección del script** también vale pegar el enlace completo con la clave.
+
 Hazlo desde el icono, no desde Safari: iOS guarda los datos de cada uno por separado. Por eso el planificador puede pedirte conectar Google la primera vez que lo abras desde el panel.
 
 ## 3. Atajo de pasos y sueño
@@ -61,8 +63,8 @@ No uses una hora fija: con el iPhone bloqueado, iOS no deja leer Salud. El panel
 Una web no puede ser un widget, así que lo dibuja **Scriptable**, una app gratuita. Haz antes los pasos 1 y 2.
 
 1. Instala [Scriptable](https://apps.apple.com/app/id1405459188) desde la App Store y actualízala: hace falta la versión 1.8.3 o posterior.
-2. Abre [`widget/Panel.js`](widget/Panel.js), copia todo el código, pulsa **+** en Scriptable, pégalo y llámalo **Panel**.
-3. En los **Ajustes** del panel pulsa **Copiar enlace para Atajos**. Vuelve a Scriptable, ejecuta **Panel** y pega el enlace. Se guarda en el llavero del iPhone.
+2. Copia [`widget/Cargador.js`](widget/Cargador.js), pulsa **+** en Scriptable, pégalo, pon tu dirección y tu clave arriba y llámalo **Panel**. Descarga el widget de esta web y guarda una copia, así que se actualiza solo. Si prefieres que no descargue código, pega en su lugar [`widget/Panel.js`](widget/Panel.js) entero.
+3. Ejecútalo una vez. La conexión se guarda en el llavero del iPhone. Con `Panel.js` entero, te pide pegar el enlace que da **Copiar enlace para Atajos** en los Ajustes del panel.
 4. En una página vacía de la pantalla de inicio: mantén pulsado, **Editar → Añadir widget → Scriptable**, elige el tamaño de página entera y añádelo.
 5. Mantén pulsado el widget, **Editar widget**, y en **Script** elige **Panel**.
 
