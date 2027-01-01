@@ -1,0 +1,106 @@
+/* --a: opacidad de las tarjetas; --r: relieve (0 a 1). Se cambian en Ajustes. */
+:root { --tinte: 6 22 38; --acento: #ff9a70; --canto: #a84a24; color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+html { height: 100%; background: #155a9c; }
+body {
+  --a: .55; --r: .4;
+  margin: 0; min-height: 100%; color: #fff; overflow-x: clip;
+  font: 16px/1.35 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+  padding: env(safe-area-inset-top) 0 calc(16px + env(safe-area-inset-bottom));
+  -webkit-tap-highlight-color: transparent;
+}
+#cielo { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
+#cielo svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+header, main { max-width: 430px; margin: 0 auto; padding: 0 16px; }
+header { display: flex; justify-content: space-between; align-items: center; padding-block: 12px; }
+main { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.a2 { grid-column: span 2; } .a3 { grid-column: span 3; } .a4 { grid-column: span 4; } .a6 { grid-column: 1 / -1; }
+h1, .cifra, #entrenos { font-family: ui-rounded, -apple-system, system-ui, sans-serif; font-weight: 700; }
+h1 { font-size: 34px; line-height: 1.05; margin: 0; }
+h2 { font-size: 15px; font-weight: 650; margin: 0; }
+p { margin: 0; }
+.sub { font-size: 13px; }
+.cifra { display: block; font-size: 28px; line-height: 1.15; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fila { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+.tarjeta {
+  border-radius: 24px; padding: 14px; background: rgb(var(--tinte) / var(--a));
+  border: 1px solid rgb(255 255 255 / calc(.08 + var(--r) * .16));
+  box-shadow: 0 calc(var(--r) * 10px) calc(var(--r) * 22px) rgb(0 0 0 / calc(var(--r) * .34)),
+    inset 0 1px 0 rgb(255 255 255 / calc(var(--r) * .5)), inset 0 calc(var(--r) * -4px) calc(var(--r) * 6px) rgb(0 0 0 / calc(var(--r) * .22));
+  -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3);
+  transition: transform .25s;
+}
+#aviso { border-color: var(--acento); font-size: 15px; }
+
+button, input { font: inherit; color: inherit; }
+button, a { cursor: pointer; color: inherit; text-decoration: none; }
+button { border: 0; padding: 0; background: none; }
+button:disabled { opacity: .5; cursor: default; }
+.icono { width: 44px; height: 44px; padding: 10px; }
+.icono svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.texto { min-height: 44px; font-size: 14px; font-weight: 650; display: grid; place-items: center; text-decoration: underline; text-underline-offset: 3px; }
+#actualizar { font-size: 13px; font-weight: 400; text-decoration: none; }
+
+/* Teclas que se hunden */
+.tecla {
+  --d: #02101d;
+  min-height: 54px; border-radius: 18px; font-weight: 650; font-size: 15px; display: grid; place-items: center; background: rgb(var(--tinte));
+  box-shadow: 0 calc(var(--r) * 6px) 0 var(--d), 0 calc(var(--r) * 11px) calc(var(--r) * 14px) rgb(0 0 0 / calc(var(--r) * .35)),
+    inset 0 1px 0 rgb(255 255 255 / calc(var(--r) * .5));
+  transition: transform .08s, box-shadow .08s; touch-action: manipulation;
+}
+.tecla:active { transform: translateY(calc(var(--r) * 5px)); box-shadow: 0 calc(var(--r) * 1px) 0 var(--d), inset 0 2px 4px rgb(0 0 0 / calc(var(--r) * .35)); }
+.accesos { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; align-self: center; }
+.redondo {
+  --d: var(--canto);
+  width: 84px; height: 84px; border-radius: 50%; justify-self: center; color: #1b1310; font-size: 17px; line-height: 1.1;
+  background: radial-gradient(circle at 35% 25%, color-mix(in srgb, var(--acento), #fff calc(var(--r) * 45%)), var(--acento) 60%);
+}
+
+/* Entrenos */
+/* Solo la semana actual */
+.entrenos { display: grid; grid-template-columns: 92px 1fr; gap: 16px; align-items: center; }
+.anillo { display: grid; place-items: center; }
+.anillo > * { grid-area: 1 / 1; }
+.anillo svg { width: 100%; }
+.anillo circle { fill: none; stroke: rgb(255 255 255 / .2); stroke-width: 11; }
+#arco { stroke: var(--acento); stroke-linecap: round; transition: stroke-dasharray .6s; }
+#entrenos { font-size: 25px; }
+#mapa { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin: 10px 0 8px; }
+#mapa button { height: 42px; border-radius: 10px; background: rgb(255 255 255 / .18); font-size: 14px; font-weight: 650; transition: transform .12s; }
+#mapa .hecho { background: var(--acento); color: #1b1310; box-shadow: inset 0 calc(var(--r) * 2px) 1px rgb(255 255 255 / .45), inset 0 calc(var(--r) * -2px) 1px rgb(0 0 0 / .28); }
+#mapa .futuro { background: rgb(255 255 255 / .08); }
+#mapa .previsto { border: 2px solid var(--acento); }
+#mapa .hoy { outline: 2px solid #fff; outline-offset: 1px; }
+#mapa .elegido { transform: scale(1.1); }
+
+/* Pasos, agua y sueño */
+#columnas { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 8px; }
+#columnas button { display: grid; justify-items: center; gap: 3px; font-size: 13px; }
+#columnas i { display: flex; align-items: end; width: 100%; max-width: 14px; height: 76px; border-radius: 7px; background: rgb(0 0 0 / .28); overflow: hidden; }
+#columnas b { width: 100%; border-radius: 7px; background: #fff; }
+#columnas .elegido b { background: var(--acento); }
+.alta { grid-row: span 2; display: flex; flex-direction: column; }
+#vaso { flex: 1; width: 100%; min-height: 200px; touch-action: manipulation; }
+#vaso svg { width: 100%; height: 100%; overflow: visible; }
+
+table { width: 100%; border-collapse: collapse; margin: 6px 0 8px; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 7px 0; border-bottom: 1px solid rgb(255 255 255 / .18); font-size: 15px; font-weight: 600; }
+th { font-weight: 400; } th:first-child { text-align: left; } td:last-child { font-weight: 400; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Ajustes: el fondo queda a la vista para probar transparencia y relieve */
+dialog { border: 1px solid rgb(255 255 255 / .2); border-radius: 24px; background: #0c2033; color: #fff; width: min(430px, calc(100vw - 24px)); max-height: calc(100dvh - 60px); padding: 18px; }
+dialog::backdrop { background: rgb(0 0 0 / .35); }
+form { display: flex; flex-direction: column; gap: 12px; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+input { width: 100%; min-height: 44px; padding: 8px 10px; border-radius: 12px; border: 1px solid rgb(255 255 255 / .3); background: #081623; font-size: 16px; }
+input[type=range] { padding: 0; border: 0; background: none; min-height: 32px; accent-color: var(--acento); }
+.boton { min-height: 46px; padding: 8px 18px; border-radius: 14px; background: #24405a; font-weight: 650; }
+.fuerte { background: var(--acento); color: #1b1310; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (prefers-reduced-transparency: reduce) { .tarjeta { background: rgb(var(--tinte)); -webkit-backdrop-filter: none; backdrop-filter: none; } }
