@@ -1,5 +1,5 @@
-import { clave, sumar, lunes, indiceSemana, regularidad, semana } from './calc.js';
-import { cielo, vaso, noches } from './dibujo.js';
+import { clave, sumar, lunes, indiceSemana, mediaSueno, semana } from './calc.js';
+import { cielo, vaso } from './dibujo.js';
 
 const $ = (id) => document.getElementById(id);
 const guardar = (k, v) => { try { localStorage.setItem('panel.' + k, JSON.stringify(v)); } catch {} };
@@ -70,12 +70,12 @@ function pintar() {
   $('aviso').textContent = lineas.join(' ');
   $('aviso').hidden = !lineas.length;
 
-  // Entrenos: las últimas 5 semanas, de lunes a domingo
+  // Entrenos: solo la semana actual
   const hechos = {};
   for (const e of d.entrenos || []) (hechos[e.dia] ??= []).push(e.rutina || e.tipo || 'entreno');
-  $('mapa').replaceChildren(...Array.from({ length: 35 }, (_, i) => {
-    const dia = sumar(ini, i - 28), h = hechos[dia], prev = dia >= hoy && !h && d.plan?.[i % 7];
-    const b = crear('button', [h && 'hecho', dia > hoy && 'futuro', prev && 'previsto', dia === hoy && 'hoy'].filter(Boolean).join(' '));
+  $('mapa').replaceChildren(...LETRAS.map((letra, i) => {
+    const dia = sumar(ini, i), h = hechos[dia], prev = dia >= hoy && !h && d.plan?.[i];
+    const b = crear('button', [h && 'hecho', dia > hoy && 'futuro', prev && 'previsto', dia === hoy && 'hoy'].filter(Boolean).join(' '), letra);
     const que = h ? h.join(' y ') : prev ? `toca ${prev}` : dia >= hoy ? 'nada previsto' : 'sin entreno';
     b.type = 'button';
     b.setAttribute('aria-label', `${mayus(nombreDia(dia, hoy))}: ${que}`);
@@ -125,11 +125,9 @@ function pintar() {
   ver(hoy);
 
   // Sueño
-  const s = d.salud?.[hoy], r = regularidad(d.salud, hoy);
+  const s = d.salud?.[hoy], media = mediaSueno(d.salud, hoy);
   $('sueno').textContent = s?.sueno ? durar(s.sueno) : '–';
-  $('suenoSub').textContent = s?.acostado ? `Te dormiste a las ${s.acostado}` : d.leido ? 'Sin datos de anoche' : 'Falta el atajo del iPhone';
-  $('suenoMedia').textContent = r.media ? `Media ${r.media}, ±${r.variacion} min` : '';
-  noches($('noches'), siete.map((x) => d.salud?.[x]));
+  $('suenoSub').textContent = !d.leido ? 'Falta el atajo del iPhone' : media ? `Media ${durar(media)}` : 'Sin datos de anoche';
 
   // Resumen
   const filas = [['Entrenos', 'entrenos', num], ['Pasos al día', 'pasos', num], ['Agua al día', 'agua', (x) => num(x) + ' ml'], ['Sueño', 'sueno', durar]];

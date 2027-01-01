@@ -1,5 +1,5 @@
 // Abre el panel sin conexión. Los datos van siempre por red; app.js guarda la última copia.
-const CACHE = 'panel-v2';
+const CACHE = 'panel-v3';
 const SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'calc.js', 'dibujo.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-180.png'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(

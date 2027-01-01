@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
-import { semana, regularidad, lunes } from '../calc.js';
+import { semana, mediaSueno, lunes } from '../calc.js';
 
 const HOY = new Date();
 const diaMadrid = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(d);
@@ -110,7 +110,9 @@ test('semana: excluye hoy en pasos y agua, y cuenta días de entreno', () => {
   assert.deepEqual(semana(d, lunes('2026-12-31'), '2026-12-31'), { agua: 1500, pasos: 6000, sueno: 420, entrenos: 2 });
 });
 
-test('regularidad cruza la medianoche', () => {
-  const s = { '2026-12-31': { acostado: '00:10' }, '2026-12-30': { acostado: '23:50' }, '2026-12-29': { acostado: '00:00' } };
-  assert.deepEqual(regularidad(s, '2026-12-31'), { noches: 3, media: '00:00', variacion: 7 });
+test('media de sueño: últimas 14 noches y al menos 3', () => {
+  const s = { '2026-12-31': { sueno: 400 }, '2026-12-30': { sueno: 420 }, '2026-12-01': { sueno: 90 } };
+  assert.equal(mediaSueno(s, '2026-12-31'), null);
+  s['2026-12-29'] = { sueno: 440 };
+  assert.equal(mediaSueno(s, '2026-12-31'), 420);
 });

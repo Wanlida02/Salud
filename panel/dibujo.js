@@ -1,4 +1,4 @@
-// Dibujos del panel: cielo según la hora, vaso de agua y noches de sueño.
+// Dibujos del panel: cielo según la hora y vaso de agua.
 const CIELOS = [ // hasta qué hora, color de arriba, color del horizonte
   [7, '#060c1e', '#1b2c55'], [9, '#2b4674', '#9a5a72'], [18, '#155a9c', '#3a88c4'], [21, '#2b2960', '#b2564f'], [24, '#060c1e', '#1b2c55'],
 ];
@@ -42,17 +42,4 @@ export function vaso(el, ml, meta, ola) {
     <ellipse cx="100" cy="${y}" rx="${w}" ry="${w * 0.15}" ${giro} fill="#9bdcff"/><ellipse cx="92" cy="${y - 1}" rx="${w * 0.6}" ry="${w * 0.07}" ${giro} fill="#d8f2ff" opacity=".7"/>` : ''}
     <path d="M44 44L58 196" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".5"/><path d="M56 48L62 110" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".45"/>
     <ellipse cx="100" cy="24" rx="72" ry="11" fill="none" stroke="#fff" stroke-width="2.5" opacity=".9"/><path d="M28 24L48 216Q100 234 152 216L172 24" fill="none" stroke="#fff" stroke-width="2" opacity=".65"/>${marcas}</svg>`;
-}
-
-/** Una barra por noche, desde que te duermes hasta que te despiertas: se ve si el horario es regular. */
-export function noches(el, dias) {
-  const min = (t) => { const [h, m] = t.split(':').map(Number); return (h * 60 + m + 720) % 1440; }; // desde mediodía
-  const xs = dias.map((d) => (d?.acostado && d?.despertado ? [min(d.acostado), min(d.despertado)] : null));
-  const v = xs.filter((x) => x && x[1] > x[0]);
-  el.toggleAttribute('hidden', !v.length);
-  if (!v.length) return;
-  const a = Math.min(...v.map((x) => x[0])), b = Math.max(...v.map((x) => x[1])), esc = (m) => 2 + ((m - a) * 62) / (b - a);
-  el.setAttribute('aria-label', 'Horario de sueño: ' + dias.filter((d) => d?.acostado).map((d) => `${d.acostado} a ${d.despertado}`).join(', '));
-  el.innerHTML = xs.map((x, i) => (x && x[1] > x[0]
-    ? `<rect x="${i * 20 + 5}" y="${esc(x[0])}" width="10" height="${esc(x[1]) - esc(x[0])}" rx="5" fill="${i === 6 ? '#ff9a70' : '#fff'}" opacity="${i === 6 ? 1 : 0.6}"/>` : '')).join('');
 }

@@ -56,6 +56,20 @@ Ejecútalo una vez y permite el acceso a Salud. Debe salir algo como «Panel al 
 
 No uses una hora fija: con el iPhone bloqueado, iOS no deja leer Salud. El panel muestra siempre a qué hora fue la última lectura.
 
+## 4. Widget a página entera (iOS 27)
+
+Una web no puede ser un widget, así que lo dibuja **Scriptable**, una app gratuita. Haz antes los pasos 1 y 2.
+
+1. Instala [Scriptable](https://apps.apple.com/app/id1405459188) desde la App Store y actualízala: hace falta la versión 1.8.3 o posterior.
+2. Abre [`widget/Panel.js`](widget/Panel.js), copia todo el código, pulsa **+** en Scriptable, pégalo y llámalo **Panel**.
+3. En los **Ajustes** del panel pulsa **Copiar enlace para Atajos**. Vuelve a Scriptable, ejecuta **Panel** y pega el enlace. Se guarda en el llavero del iPhone.
+4. En una página vacía de la pantalla de inicio: mantén pulsado, **Editar → Añadir widget → Scriptable**, elige el tamaño de página entera y añádelo.
+5. Mantén pulsado el widget, **Editar widget**, y en **Script** elige **Panel**.
+
+**+125 ml** y el vaso apuntan agua sin abrir nada; **Deshacer** aparece después. Las demás tarjetas abren el panel en Safari, que guarda sus ajustes aparte del icono: la primera vez tendrás que pegar allí la dirección y la clave.
+
+El widget pide datos nuevos cada 20 minutos como mínimo, pero iOS decide cuándo. Las metas se cambian arriba del código. Con iOS 27.2 o posterior, `FONDO = 'transparente'` deja ver tu fondo de pantalla.
+
 ## Aspecto
 
 El cielo cambia con la hora: noche, amanecer, día y atardecer. La transparencia de las tarjetas y el relieve se ajustan en **Ajustes**.
@@ -63,7 +77,7 @@ El cielo cambia con la hora: noche, amanecer, día y atardecer. La transparencia
 ## Cómo calcula
 
 - El sueño de una noche cuenta en el día en que te despiertas. No incluye «En la cama» ni los ratos despierto. Menos de 2 horas se considera siesta y no aparece.
-- «Media ±min» es tu hora media de dormirte en las últimas 14 noches y cuánto te apartas de ella. Aparece a partir de 3 noches.
+- Las medias de sueño son de las últimas 14 noches y aparecen a partir de 3.
 - Las medias semanales usan solo los días con datos. Agua y pasos no cuentan hoy.
 
 ## Pruebas
