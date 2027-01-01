@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Panel</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f3f7fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1b2a" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Panel">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div><h1>Hoy</h1><p id="fecha" class="sub"></p></div>
+    <button id="abrirAjustes" class="icono" type="button" aria-label="Ajustes">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <p id="aviso" class="aviso" role="status" hidden></p>
+
+    <section class="tarjeta" aria-labelledby="tAgua">
+      <div class="fila"><h2 id="tAgua">Agua</h2><span id="aguaMeta" class="sub"></span></div>
+      <div class="fila"><strong id="agua" class="cifra">–</strong><button id="beber" class="boton" type="button">+125 ml</button></div>
+      <div class="barra" aria-hidden="true"><i id="aguaBarra"></i></div>
+    </section>
+
+    <div class="dos">
+      <section class="tarjeta" aria-labelledby="tPasos">
+        <h2 id="tPasos">Pasos</h2>
+        <strong id="pasos" class="cifra">–</strong>
+        <p id="pasosSub" class="sub"></p>
+        <div class="barra" aria-hidden="true"><i id="pasosBarra"></i></div>
+      </section>
+      <section class="tarjeta" aria-labelledby="tSueno">
+        <h2 id="tSueno">Sueño</h2>
+        <strong id="sueno" class="cifra">–</strong>
+        <p id="suenoSub" class="sub"></p>
+      </section>
+    </div>
+
+    <section class="tarjeta" aria-labelledby="tEntrenos">
+      <div class="fila"><h2 id="tEntrenos">Entrenos de la semana</h2><strong id="entrenos">–</strong></div>
+      <ol id="dias" class="dias"></ol>
+      <p id="plan" class="sub"></p>
+    </section>
+
+    <nav class="dos" aria-label="Mis aplicaciones">
+      <a class="tarjeta enlace" href="https://wanlida02.github.io/mi-planificador/" target="_blank" rel="noopener">Planificador</a>
+      <a class="tarjeta enlace" id="irEntreno" target="_blank" rel="noopener" hidden>Entreno</a>
+      <a class="tarjeta enlace" href="../?ver=historial" target="_blank" rel="noopener">Historial de agua</a>
+    </nav>
+
+    <section class="tarjeta" aria-labelledby="tSemana">
+      <h2 id="tSemana">Resumen semanal</h2>
+      <table>
+        <thead><tr><th scope="col"><span class="oculto">Dato</span></th><th scope="col">Esta</th><th scope="col">Anterior</th></tr></thead>
+        <tbody id="tabla"></tbody>
+      </table>
+      <p class="sub">Medias de los días con datos. Agua y pasos no incluyen hoy.</p>
+    </section>
+
+    <button id="actualizar" class="sub enlaceTexto" type="button">Actualizar</button>
+  </main>
+
+  <dialog id="ajustes" aria-labelledby="tAjustes">
+    <form id="form" method="dialog">
+      <h2 id="tAjustes">Ajustes</h2>
+      <label>Dirección del script<input name="url" type="url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"></label>
+      <label>Clave<input name="token" type="password" autocomplete="off"></label>
+      <label>Dirección de la app Entreno (opcional)<input name="entrenoUrl" type="url" placeholder="https://script.google.com/…/exec" autocomplete="off"></label>
+      <div class="tres">
+        <label>Agua (ml)<input name="agua" type="number" inputmode="numeric" min="250" max="6000" step="any" required></label>
+        <label>Pasos<input name="pasos" type="number" inputmode="numeric" min="500" max="50000" step="any" required></label>
+        <label>Entrenos<input name="entrenos" type="number" inputmode="numeric" min="1" max="7" required></label>
+      </div>
+      <button id="copiar" type="button" class="boton">Copiar enlace para Atajos</button>
+      <p class="sub" id="copiado" role="status">El enlace lleva tu clave. No lo compartas.</p>
+      <div class="fila"><button type="button" id="cerrar" class="boton">Cancelar</button><button type="submit" class="boton fuerte">Guardar</button></div>
+    </form>
+  </dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
