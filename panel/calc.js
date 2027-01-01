@@ -13,6 +13,23 @@ export function mediaSueno(salud, hoy) {
   return xs.length < 3 ? null : Math.round(media(xs));
 }
 
+/** Acepta «…/exec?…token=…» y devuelve { url, token }, o null. Solo direcciones de Apps Script. */
+export function leerEnlace(t) {
+  const m = /^(https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec)\?\S*?\btoken=([\w-]+)/.exec(String(t || '').trim());
+  return m ? { url: m[1], token: m[2] } : null;
+}
+
+/** Enlace de instalación: panel/#c=…, donde c es {url, token, entrenoUrl} en base64url. */
+export function leerInstalacion(hash) {
+  const m = /^#c=([\w-]+)$/.exec(hash || '');
+  if (!m) return null;
+  try {
+    const d = JSON.parse(atob(m[1].replace(/-/g, '+').replace(/_/g, '/')));
+    const c = leerEnlace(`${d.url}?token=${d.token}`);
+    return c && { ...c, entrenoUrl: /^https:\/\/script\.google\.com\//.test(d.entrenoUrl) ? d.entrenoUrl : '' };
+  } catch { return null; }
+}
+
 /** Resumen de la semana que empieza en `ini`. Agua y pasos no cuentan hoy, que está a medias. */
 export function semana(d, ini, hoy) {
   const dias = Array.from({ length: 7 }, (_, i) => sumar(ini, i)).filter((x) => x <= hoy);
